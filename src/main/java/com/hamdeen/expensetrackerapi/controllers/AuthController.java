@@ -1,5 +1,6 @@
 package com.hamdeen.expensetrackerapi.controllers;
 
+import com.hamdeen.expensetrackerapi.dtos.LoginUserRequest;
 import com.hamdeen.expensetrackerapi.dtos.RegisterUserRequest;
 import com.hamdeen.expensetrackerapi.dtos.UserDto;
 import com.hamdeen.expensetrackerapi.services.AuthService;
@@ -23,5 +24,12 @@ public class AuthController {
     ) {
        var userDto = authService.registerUser(request);
        return ResponseEntity.ok(userDto);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<Void> loginUser(
+            @Valid @RequestBody LoginUserRequest request
+    ) {
+        return ResponseEntity.ok().build();
     }
 }
