@@ -1,7 +1,10 @@
 package com.hamdeen.expensetrackerapi.services;
 
+import com.hamdeen.expensetrackerapi.dtos.UserDto;
+import com.hamdeen.expensetrackerapi.mappers.UserMapper;
 import com.hamdeen.expensetrackerapi.repositories.UserRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -14,6 +17,7 @@ import java.util.Collections;
 @AllArgsConstructor
 public class UserService implements UserDetailsService {
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
@@ -23,5 +27,11 @@ public class UserService implements UserDetailsService {
                 user.getPassword(),
                 Collections.emptyList()
         );
+    }
+
+    public UserDto getCurrentUser() {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        var userId = Long.valueOf(auth.getPrincipal().toString());
+        return userMapper.toUserDto(userRepository.findById(userId).orElseThrow());
     }
 }

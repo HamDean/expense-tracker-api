@@ -51,7 +51,7 @@ public class SecurityConfig {
             .sessionManagement(c -> c.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(c -> c
                     .requestMatchers(HttpMethod.POST, "/auth/**").permitAll()
-                    .anyRequest().permitAll()
+                    .anyRequest().authenticated()
             )
             .exceptionHandling(c ->
                     c.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
