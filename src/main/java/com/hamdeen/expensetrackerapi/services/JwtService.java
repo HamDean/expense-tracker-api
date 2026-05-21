@@ -2,12 +2,13 @@ package com.hamdeen.expensetrackerapi.services;
 
 import com.hamdeen.expensetrackerapi.configs.JwtConfiguration;
 import com.hamdeen.expensetrackerapi.entities.User;
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import javax.crypto.SecretKey;
 import java.security.Key;
 import java.util.Date;
 
@@ -33,6 +34,25 @@ public class JwtService {
             .expiration(new Date(System.currentTimeMillis() + 1000L * tokenExpiration))
             .compact();
     }
+
+    public boolean isValidToken(String token) {
+        var claims = getClaims(token);
+
+        return claims.getExpiration().after(new Date());
+    }
+
+    public String getUserIdFromToken(String token) {
+        return getClaims(token).getSubject();
+    }
+
+    private Claims getClaims(String token) {
+        return Jwts.parser()
+            .verifyWith((SecretKey) getSecretKey())
+            .build()
+            .parseSignedClaims(token)
+            .getPayload();
+    }
+
 
     public Key getSecretKey() {
         return Keys.hmacShaKeyFor(jwtConfiguration.getSecret().getBytes());
