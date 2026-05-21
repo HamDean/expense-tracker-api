@@ -1,9 +1,15 @@
 package com.hamdeen.expensetrackerapi.controllers;
 
+import com.hamdeen.expensetrackerapi.configs.JwtConfiguration;
+import com.hamdeen.expensetrackerapi.dtos.JwtResponse;
 import com.hamdeen.expensetrackerapi.dtos.LoginUserRequest;
 import com.hamdeen.expensetrackerapi.dtos.RegisterUserRequest;
 import com.hamdeen.expensetrackerapi.dtos.UserDto;
+import com.hamdeen.expensetrackerapi.repositories.UserRepository;
 import com.hamdeen.expensetrackerapi.services.AuthService;
+import com.hamdeen.expensetrackerapi.services.JwtService;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +24,9 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
     private final AuthService authService;
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
+    private final JwtConfiguration jwtConfiguration;
 
     @PostMapping("/register")
     public ResponseEntity<UserDto> registerUser(
@@ -28,11 +37,26 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Void> loginUser(
-            @Valid @RequestBody LoginUserRequest request
+    public ResponseEntity<JwtResponse> loginUser(
+            @Valid @RequestBody LoginUserRequest request,
+            HttpServletResponse response
     ) {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
-        return ResponseEntity.ok().build();
+
+        var user = userRepository.findUserByEmail(request.getEmail()).orElseThrow();
+
+        var accessToken = jwtService.generateAccessToken(user);
+        var refreshToken = jwtService.generateRefreshToken(user);
+
+        var cookie = new Cookie("refreshToken", refreshToken);
+        cookie.setHttpOnly(true);
+        cookie.setPath("/auth/refresh");
+        cookie.setMaxAge(jwtConfiguration.getRefreshTokenExpiration());
+        cookie.setSecure(true);
+
+        response.addCookie(cookie);
+
+        return ResponseEntity.ok(new JwtResponse(accessToken));
     }
 
     @ExceptionHandler(BadCredentialsException.class)

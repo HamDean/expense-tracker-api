@@ -5,3 +5,7 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+  jwt:
+    secret: ${JWT_SECRET}
+    accessTokenExpiration: 300 # 5 mins
+    refreshTokenExpiration: 604800 # 7 days
