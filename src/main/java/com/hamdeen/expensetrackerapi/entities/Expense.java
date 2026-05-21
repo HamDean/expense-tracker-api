@@ -20,6 +20,9 @@ public class Expense {
     @Column(name = "title")
     private String title;
 
+    @Column(name = "amount")
+    private Double amount;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
