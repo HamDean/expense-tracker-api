@@ -38,7 +38,7 @@ public class UserService implements UserDetailsService {
     public com.hamdeen.expensetrackerapi.entities.User getCurrentUser () {
         var auth = SecurityContextHolder.getContext().getAuthentication();
         var userId = Long.valueOf(auth.getPrincipal().toString());
-        var user = userRepository.findById(userId).orElse(null); // TODO - throw user not found exception when it's null
+        var user = userRepository.findById(userId).orElseThrow();
         return user;
     }
 }
