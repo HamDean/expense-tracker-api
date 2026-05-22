@@ -3,6 +3,7 @@ package com.hamdeen.expensetrackerapi.services;
 import com.hamdeen.expensetrackerapi.dtos.ExpenseDto;
 import com.hamdeen.expensetrackerapi.entities.Category;
 import com.hamdeen.expensetrackerapi.entities.Expense;
+import com.hamdeen.expensetrackerapi.exceptions.CategoryNotFoundException;
 import com.hamdeen.expensetrackerapi.mappers.ExpenseMapper;
 import com.hamdeen.expensetrackerapi.repositories.CategoryRepository;
 import com.hamdeen.expensetrackerapi.repositories.ExpenseRepository;
@@ -32,6 +33,8 @@ public class ExpenseService {
     }
 
     public Category getCategoryById(int categoryId) {
-        return categoryRepository.findById(categoryId).orElse(null); // TODO - throw category not found exception
+        var  category = categoryRepository.findById(categoryId).orElse(null);
+        if (category == null) throw new CategoryNotFoundException();
+        return category;
     }
 }

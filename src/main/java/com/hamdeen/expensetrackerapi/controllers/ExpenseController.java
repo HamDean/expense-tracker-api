@@ -2,15 +2,16 @@ package com.hamdeen.expensetrackerapi.controllers;
 
 import com.hamdeen.expensetrackerapi.dtos.AddExpenseRequest;
 import com.hamdeen.expensetrackerapi.dtos.ExpenseDto;
+import com.hamdeen.expensetrackerapi.exceptions.CategoryNotFoundException;
 import com.hamdeen.expensetrackerapi.services.ExpenseService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/expenses")
@@ -27,5 +28,11 @@ public class ExpenseController {
         var uri =  uriComponentsBuilder.path("/expenses/{id}").buildAndExpand(expenseDto.getId()).toUri();
 
         return ResponseEntity.created(uri).body(expenseDto);
+    }
+
+    @ExceptionHandler(CategoryNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleCategoryNotFound() {
+        var error = Map.of("message", "Category Not Found");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 }
