@@ -10,4 +10,5 @@ public class ExpenseDto {
     private String title;
     private double amount;
     private String createdAt;
+    private String category;
 }

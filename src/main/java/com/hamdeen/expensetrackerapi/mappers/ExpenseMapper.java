@@ -8,5 +8,6 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface ExpenseMapper {
     @Mapping(target = "createdAt", dateFormat = "dd-MM-yyyy HH:mm")
+    @Mapping(target = "category", expression = "java(expense.getCategory().getName())")
     ExpenseDto toExpenseDto(Expense expense);
 }
