@@ -9,5 +9,5 @@ public class ExpenseDto {
     private long id;
     private String title;
     private double amount;
-    private LocalDateTime createdAt;
+    private LocalDateTime createdAt; // TODO - change to readable format
 }

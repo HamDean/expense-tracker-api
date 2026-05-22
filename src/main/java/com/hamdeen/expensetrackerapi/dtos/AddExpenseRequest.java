@@ -8,9 +8,9 @@ public class AddExpenseRequest {
     @NotNull
     private String title;
 
-    @NotNull(message = "amount is required")
-    private double amount;
-
     @NotNull
     private Integer categoryId;
+
+    @NotNull
+    private Double amount;
 }
