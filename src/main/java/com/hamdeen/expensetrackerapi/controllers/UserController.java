@@ -15,6 +15,6 @@ public class UserController {
 
     @GetMapping("/me")
     public UserDto me() {
-        return userService.getCurrentUser();
+        return userService.getCurrentUserDto();
     }
 }
