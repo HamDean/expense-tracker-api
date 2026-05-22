@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -28,6 +29,11 @@ public class ExpenseController {
         var uri =  uriComponentsBuilder.path("/expenses/{id}").buildAndExpand(expenseDto.getId()).toUri();
 
         return ResponseEntity.created(uri).body(expenseDto);
+    }
+
+    @GetMapping
+    public List<ExpenseDto> getAllExpenses() {
+        return expenseService.getAllExpenses();
     }
 
     @ExceptionHandler(CategoryNotFoundException.class)

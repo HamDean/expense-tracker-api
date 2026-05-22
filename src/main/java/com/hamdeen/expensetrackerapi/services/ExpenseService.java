@@ -11,6 +11,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -30,6 +31,13 @@ public class ExpenseService {
         expense.setUser(userService.getCurrentUser());
         expenseRepository.save(expense);
         return expenseMapper.toExpenseDto(expense);
+    }
+
+    public List<ExpenseDto> getAllExpenses() {
+        var expenses = expenseRepository.findAllByUserId(userService.getCurrentUser().getId());
+        return expenses.stream()
+                .map(expenseMapper::toExpenseDto)
+                .toList();
     }
 
     public Category getCategoryById(int categoryId) {
