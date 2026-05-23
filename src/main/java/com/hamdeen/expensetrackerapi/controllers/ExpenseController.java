@@ -3,6 +3,7 @@ package com.hamdeen.expensetrackerapi.controllers;
 import com.hamdeen.expensetrackerapi.dtos.AddExpenseRequest;
 import com.hamdeen.expensetrackerapi.dtos.ExpenseDto;
 import com.hamdeen.expensetrackerapi.exceptions.CategoryNotFoundException;
+import com.hamdeen.expensetrackerapi.exceptions.ExpenseNotFoundException;
 import com.hamdeen.expensetrackerapi.services.ExpenseService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -38,9 +39,22 @@ public class ExpenseController {
         return expenseService.getAllExpenses(filter);
     }
 
+    @PutMapping("/{id}")
+    public ExpenseDto updateExpense(
+            @PathVariable Long id,
+            @RequestBody AddExpenseRequest request) {
+        return expenseService.updateExpense(id, request);
+    }
+
     @ExceptionHandler(CategoryNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleCategoryNotFound() {
         var error = Map.of("message", "Category Not Found");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(ExpenseNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleExpenseNotFound() {
+        var error = Map.of("message", "Expense Not Found");
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 }

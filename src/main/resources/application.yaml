@@ -9,3 +9,5 @@ spring:
     secret: ${JWT_SECRET}
     accessTokenExpiration: 30000 # 5 mins TODO - change back to 5 mins
     refreshTokenExpiration: 604800 # 7 days
+  jpa:
+    show-sql: true
