@@ -21,6 +21,7 @@ import java.util.Map;
 public class ExpenseController {
     private final ExpenseService expenseService;
 
+    // ENDPOINTS
     @PostMapping
     public ResponseEntity<ExpenseDto> addExpense(
             @Valid @RequestBody AddExpenseRequest request,
@@ -46,6 +47,14 @@ public class ExpenseController {
         return expenseService.updateExpense(id, request);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteExpense(@PathVariable Long id) {
+        expenseService.deleteExpense(id);
+        return ResponseEntity.noContent().build();
+    }
+
+
+    // EXCEPTION HANDLERS
     @ExceptionHandler(CategoryNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleCategoryNotFound() {
         var error = Map.of("message", "Category Not Found");

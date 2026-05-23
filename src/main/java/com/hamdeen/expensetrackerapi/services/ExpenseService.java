@@ -10,6 +10,7 @@ import com.hamdeen.expensetrackerapi.mappers.ExpenseMapper;
 import com.hamdeen.expensetrackerapi.repositories.CategoryRepository;
 import com.hamdeen.expensetrackerapi.repositories.ExpenseRepository;
 import lombok.AllArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -53,8 +54,7 @@ public class ExpenseService {
     }
 
     public ExpenseDto updateExpense(Long id, AddExpenseRequest request) {
-        var expense = expenseRepository.findByIdAndUserId(id, userService.getCurrentUser().getId()).orElse(null);
-        if (expense == null) throw new ExpenseNotFoundException();
+        var expense = getExpense(id);
 
         expense.setTitle(request.getTitle());
         expense.setAmount(request.getAmount());
@@ -64,6 +64,17 @@ public class ExpenseService {
         expenseRepository.save(expense);
 
         return expenseMapper.toExpenseDto(expense);
+    }
+
+    public void  deleteExpense(Long id) {
+        var expense = getExpense(id);
+        expenseRepository.delete(expense);
+    }
+
+    private @NonNull Expense getExpense(Long id) {
+        var expense = expenseRepository.findByIdAndUserId(id, userService.getCurrentUser().getId()).orElse(null);
+        if (expense == null) throw new ExpenseNotFoundException();
+        return expense;
     }
 
     public Category getCategoryById(int categoryId) {
