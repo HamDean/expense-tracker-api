@@ -40,6 +40,11 @@ public class ExpenseController {
         return expenseService.getAllExpenses(filter);
     }
 
+    @GetMapping("/{id}")
+    public ExpenseDto getExpense(@PathVariable Long id) {
+        return  expenseService.getExpenseById(id);
+    }
+
     @PutMapping("/{id}")
     public ExpenseDto updateExpense(
             @PathVariable Long id,

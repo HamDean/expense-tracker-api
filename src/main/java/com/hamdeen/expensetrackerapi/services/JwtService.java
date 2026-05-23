@@ -41,6 +41,8 @@ public class JwtService {
         return claims.getExpiration().after(new Date());
     }
 
+    // TODO - add refresh token endpoint
+
     public String getUserIdFromToken(String token) {
         return getClaims(token).getSubject();
     }
@@ -52,7 +54,6 @@ public class JwtService {
             .parseSignedClaims(token)
             .getPayload();
     }
-
 
     public Key getSecretKey() {
         return Keys.hmacShaKeyFor(jwtConfiguration.getSecret().getBytes());

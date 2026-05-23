@@ -53,6 +53,11 @@ public class ExpenseService {
                 .toList();
     }
 
+    public ExpenseDto getExpenseById(Long id) {
+        var expense = getExpense(id);
+        return expenseMapper.toExpenseDto(expense);
+    }
+
     public ExpenseDto updateExpense(Long id, AddExpenseRequest request) {
         var expense = getExpense(id);
 
