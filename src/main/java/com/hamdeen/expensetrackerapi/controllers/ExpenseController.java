@@ -32,8 +32,10 @@ public class ExpenseController {
     }
 
     @GetMapping
-    public List<ExpenseDto> getAllExpenses() {
-        return expenseService.getAllExpenses();
+    public List<ExpenseDto> getAllExpenses(
+            @RequestParam(required = false, name = "filter", defaultValue = "") String filter
+    ) {
+        return expenseService.getAllExpenses(filter);
     }
 
     @ExceptionHandler(CategoryNotFoundException.class)

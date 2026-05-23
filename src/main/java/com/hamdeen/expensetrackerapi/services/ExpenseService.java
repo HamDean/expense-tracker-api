@@ -11,6 +11,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -33,8 +34,17 @@ public class ExpenseService {
         return expenseMapper.toExpenseDto(expense);
     }
 
-    public List<ExpenseDto> getAllExpenses() {
-        var expenses = expenseRepository.findAllByUserId(userService.getCurrentUser().getId());
+    public List<ExpenseDto> getAllExpenses(String filter) {
+        var today = LocalDateTime.now();
+        List<Expense> expenses = new ArrayList<>();
+        var userId = userService.getCurrentUser().getId();
+        switch (filter) {
+            case "week" -> expenses = expenseRepository.findAllByUserIdAndCreatedAtBetween(userId, today.minusWeeks(1), today);
+            case "month" -> expenses = expenseRepository.findAllByUserIdAndCreatedAtBetween(userId, today.minusMonths(1), today);
+            case "3months" -> expenses = expenseRepository.findAllByUserIdAndCreatedAtBetween(userId, today.minusMonths(3), today);
+            default -> expenses = expenseRepository.findAllByUserId(userId);
+        }
+
         return expenses.stream()
                 .map(expenseMapper::toExpenseDto)
                 .toList();
