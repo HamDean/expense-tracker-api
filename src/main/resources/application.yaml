@@ -11,3 +11,8 @@ spring:
     refreshTokenExpiration: 604800 # 7 days
   jpa:
     show-sql: true
+springdoc:
+  api-docs:
+    path: /api-docs/openapi
+  swagger-ui:
+    path: /api-docs
