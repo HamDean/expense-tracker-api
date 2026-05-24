@@ -41,7 +41,6 @@ public class JwtService {
         return claims.getExpiration().after(new Date());
     }
 
-    // TODO - add refresh token endpoint
 
     public String getUserIdFromToken(String token) {
         return getClaims(token).getSubject();
